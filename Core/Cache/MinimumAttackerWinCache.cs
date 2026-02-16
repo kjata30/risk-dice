@@ -88,7 +88,6 @@ public static class MinimumAttackerWinCache
             }
             
             // Work up from the fewest available attacking troops.
-            // Guaranteed success will never occur with fewer than two troops (zombies).
             for (var a = 1; a <= maxAttackers; a++)
             {
                 if (winChanceInfo.WinChances[a, d] >= 1.0f - 1e-6f)
