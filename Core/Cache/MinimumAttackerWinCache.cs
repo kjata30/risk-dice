@@ -6,7 +6,7 @@ public static class MinimumAttackerWinCache
 {
     /// <summary>
     /// For a particular game, <see cref="RoundConfig"/> and <see cref="BalanceConfig"/>
-    /// will not change, so this is effectively an (int, DiceAugment) key. This should
+    /// will not change, so this is effectively an (int) key. This should
     /// result in very efficient lookups for the vast majority of rolls throughout the game,
     /// as a single attack early against a particular stack of defenders (say, one) will
     /// provide an O(1) solution for that defender stack size for the remainder of the game.
