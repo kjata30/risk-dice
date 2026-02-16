@@ -67,7 +67,6 @@ public static class MinimumAttackerWinCache
         winChanceInfo.Calculate();
         
         // Populate the cache until the winning percentage drops below one
-        int? minimumAttackers = null;
         for (var d = 1; d <= maxDefenders; d++)
         {
             // Short-circuit if no solutions exist or if we've already calculated the solution
@@ -104,13 +103,13 @@ public static class MinimumAttackerWinCache
         }
         
         // Fail-safe, current behavior
-        if (minimumAttackers == null && maxDefenders > 0 
-                                     && winChanceInfo.WinChances[maxAttackers, maxDefenders] >= 1.0f)
+        if (maxDefenders > 0 
+            && winChanceInfo.WinChances[maxAttackers, maxDefenders] >= 1.0f)
         {
             return maxAttackers;
         }
 
-        return minimumAttackers;
+        return null;
     }
 
     private static double GetMaxAttackerMultiplier(DiceAugment attackDiceAugment, DiceAugment defenseDiceAugment)
