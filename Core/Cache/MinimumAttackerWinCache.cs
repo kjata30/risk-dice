@@ -47,7 +47,6 @@ public static class MinimumAttackerWinCache
         return Cache.TryGetValue((defenders, roundConfig, balanceConfig), out var minimumAttackers)
             ? minimumAttackers
             : Compute(defenders, roundConfig, balanceConfig);
-
     }
 
     /// <summary>
@@ -114,7 +113,6 @@ public static class MinimumAttackerWinCache
 
     private static double GetMaxAttackerMultiplier(DiceAugment attackDiceAugment, DiceAugment defenseDiceAugment)
     {
-        
         var multiplier = 1.0;
 
         if (defenseDiceAugment.HasFlag(DiceAugment.OnCapital))
