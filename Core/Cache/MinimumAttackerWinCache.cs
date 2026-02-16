@@ -66,7 +66,7 @@ public static class MinimumAttackerWinCache
         var winChanceInfo = WinChanceCache.Get(Math.Max(maxAttackers, maxDefenders) + 1, roundConfig, balanceConfig);
         winChanceInfo.Calculate();
         
-        // Populate the cache until the winning percentage drops below zero
+        // Populate the cache until the winning percentage drops below one
         int? minimumAttackers = null;
         for (var d = 1; d <= maxDefenders; d++)
         {
@@ -89,7 +89,6 @@ public static class MinimumAttackerWinCache
             
             // Work up from the fewest available attacking troops.
             // Guaranteed success will never occur with fewer than two troops (zombies).
-            // TODO: binary search
             for (var a = 1; a <= maxAttackers; a++)
             {
                 if (winChanceInfo.WinChances[a, d] >= 1.0f - 1e-6f)
