@@ -41,6 +41,8 @@ namespace Risk.Dice
         [SerializeField] private int _attackDiceCount;
         [SerializeField] private int _defendDiceCount;
         [SerializeField] private bool _favourDefenderOnDraw;
+        [SerializeField] private DiceAugment? _appliedAttackDiceAugment;
+        [SerializeField] private DiceAugment? _appliedDefenseDiceAugment;
 
         public int DiceFaceCount => _diceFaceCount;
         public int AttackDiceCount => _attackDiceCount;
@@ -50,6 +52,9 @@ namespace Risk.Dice
         public int ChallengeCount => Math.Min(_attackDiceCount, _defendDiceCount);
 
         public static RoundConfig Default => new RoundConfig(6, 3, 2, true);
+
+        public DiceAugment? AppliedAttackDiceAugment => _appliedAttackDiceAugment;
+        public DiceAugment? AppliedDefenseDiceAugment => _appliedDefenseDiceAugment;
 
         public RoundConfig (int diceFaceCount, int attackDiceCount, int defendDiceCount, bool favourDefenderOnDraw)
         {
@@ -75,6 +80,9 @@ namespace Risk.Dice
 
         public void ApplyAugments (DiceAugment attackAugment, DiceAugment defendAugment)
         {
+            _appliedAttackDiceAugment = attackAugment;
+            _appliedDefenseDiceAugment = defendAugment;
+            
             if ((attackAugment & DiceAugment.IsZombie) != 0)
             {
                 _attackDiceCount = Math.Max(_attackDiceCount - 1, 1);
